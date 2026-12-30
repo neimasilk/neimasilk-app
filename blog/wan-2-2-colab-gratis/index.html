@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Membuat video AI gratis dengan Wan 2.2 di Google Colab</title>
+<meta name="description" content="Notebook siap pakai dan hasil ujinya di GPU T4 gratis: gambar di bawah 1 menit, video 5 detik dalam ±15 menit. Tanpa langganan.">
+<link rel="canonical" href="https://neimasilk.app/blog/wan-2-2-colab-gratis/">
+<meta property="og:title" content="Membuat video AI gratis dengan Wan 2.2 di Google Colab">
+<meta property="og:description" content="Notebook siap pakai dan hasil ujinya di GPU T4 gratis: gambar di bawah 1 menit, video 5 detik ±15 menit.">
+<meta property="og:url" content="https://neimasilk.app/blog/wan-2-2-colab-gratis/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="id_ID">
+<meta property="og:image" content="https://neimasilk.app/blog/wan-2-2-colab-gratis/sampul.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Membuat video AI gratis dengan Wan 2.2 di Google Colab","inLanguage":"id","datePublished":"2026-12-30","dateModified":"2026-12-30","image":"https://neimasilk.app/blog/wan-2-2-colab-gratis/sampul.jpg","author":{"@type":"Organization","name":"neimasilk","url":"https://neimasilk.app/"},"mainEntityOfPage":"https://neimasilk.app/blog/wan-2-2-colab-gratis/"}
+</script>
+</head>
+<body>
+<header><a href="/">neimasilk</a> · <a href="/blog/">Blog</a></header>
+<main>
+<article>
+<h1>Membuat video AI gratis dengan Wan 2.2 di Google Colab</h1>
+<p class="muted">Diuji 30 Desember 2026</p>
+<figure>
+<video controls muted loop playsinline preload="metadata" poster="poster.webp" width="832" height="480" src="video.mp4"></video>
+<figcaption>Dibuat dari satu gambar diam, sekali coba, di Colab gratis. Ukuran 832×480, 5 detik, tanpa suara.</figcaption>
+</figure>
+<p>Wan 2.2 adalah model gambar dan video dari Alibaba yang boleh diunduh siapa saja. Versi aslinya <a href="https://github.com/Wan-Video/Wan2.2">diminta berjalan di kartu grafis dengan memori minimal 80 GB</a>. Colab gratis hanya memberi sekitar 15 GB. Dengan versi model yang sudah diperkecil ternyata cukup, asal kamu sabar: satu klip lima detik selesai dalam sekitar 15 menit.</p>
+<p>Notebook-nya kami bagikan di bawah. Tinggal isi kolom dan tekan tombol, tidak perlu menulis kode.</p>
+
+<h2>Hasil ujinya</h2>
+<div class="tabel"><table>
+<tr><th>Pekerjaan (GPU T4 gratis)</th><th>Waktu</th></tr>
+<tr><td>Menyiapkan mesin dan mengunduh model 33 GB</td><td>±4 menit</td></tr>
+<tr><td>Gambar pertama, 1280×720</td><td>±3 menit</td></tr>
+<tr><td>Gambar berikutnya</td><td>±50 detik</td></tr>
+<tr><td>Video 832×480, 3 detik</td><td>±8 menit</td></tr>
+<tr><td>Video 832×480, 5 detik</td><td>±15 menit</td></tr>
+</table></div>
+<p>Modelnya diunduh langsung ke mesin Colab, jadi kuota internet dan Google Drive-mu tidak terpakai untuk 33 GB itu. Gambar pertama lebih lama karena modelnya harus dimuat dulu.</p>
+
+<h2>Cara memakainya</h2>
+<p><a class="tombol" href="https://colab.research.google.com/github/neimasilk/neimasilk-app/blob/main/blog/wan-2-2-colab-gratis/Wan_2_2_Colab_Gratis.ipynb">Buka notebook di Colab</a></p>
+<ol>
+<li>Masuk dengan akun Google. Di menu <strong>Runtime → Change runtime type</strong>, pastikan yang terpilih <strong>T4 GPU</strong>.</li>
+<li>Tekan ▶ di bagian 1. Colab memperingatkan bahwa notebook ini bukan buatan Google; itu muncul untuk semua notebook dari GitHub. Kodenya bisa kamu baca lewat <strong>Show code</strong>. Kalau setuju, pilih <strong>Run anyway</strong>.</li>
+<li>Tunggu tulisan <strong>SIAP</strong>, sekitar 4 menit.</li>
+<li>Bagian 2 membuat gambar. Isi prompt-nya, lalu tekan ▶.</li>
+<li>Bagian 3 menggerakkan gambar terakhir. Mau memakai gambar sendiri? Tulis <code>unggah</code> di kolom <strong>gambar_awal</strong>.</li>
+<li>Hasilnya otomatis terunduh. Setelah selesai, pilih <strong>Runtime → Disconnect and delete runtime</strong> supaya jatah gratismu tidak habis percuma.</li>
+</ol>
+
+<h2>Yang kami pelajari soal prompt</h2>
+<figure>
+<div class="dua"><img src="prompt-indonesia.webp" width="960" height="540" loading="lazy" alt="Dua kucing oranye putih yang terjaga di teras dengan pot bunga"><img src="prompt-inggris.webp" width="960" height="540" loading="lazy" alt="Anak kucing oranye tidur di teras rumah kayu yang lantainya basah"></div>
+<figcaption>Kiri: <em>anak kucing oranye tidur di teras rumah joglo saat hujan gerimis, foto</em>. Kanan: kalimat yang sama dalam bahasa Inggris. Nomor acaknya sama.</figcaption>
+</figure>
+<ul>
+<li><strong>Tulis prompt dalam bahasa Inggris.</strong> Dengan prompt bahasa Indonesia, kucingnya terjaga, joglonya hilang, dan tidak ada hujan. Kami ulangi dengan nomor acak lain, kucingnya tetap terjaga. Kalau bahasa Inggrismu pas-pasan, terjemahkan dulu dengan Google Translate.</li>
+<li><strong>Buat gambarnya dulu sampai puas, baru videonya.</strong> Gambar yang gagal membuang kurang dari semenit, video yang gagal membuang 15 menit.</li>
+<li><strong>Minta gerakan yang bagiannya terlihat.</strong> Di video beruang di atas, kami meminta beruangnya menguap, berkedip, dan mengibaskan ekor. Menguap dan berkedipnya jadi. Ekornya tidak, kemungkinan karena memang tidak tampak di gambar awal.</li>
+<li><strong>Di bagian video, tulis gerakannya saja.</strong> Bentuk, warna, dan latar sudah ada di gambarnya.</li>
+<li><strong>Simpan nomor acaknya.</strong> Angka <code>seed</code> tertulis di bawah hasil. Masukkan ke kolom <strong>nomor_acak</strong> untuk mengulang gambar yang kamu suka sambil mengubah sedikit prompt-nya.</li>
+</ul>
+<p>Contoh menyusun prompt gambar dan video dari nol ada di video kami: <a href="https://www.youtube.com/watch?v=scXVR2qfHGo">Panduan Prompt untuk Visual AI Spektakuler</a>. Contohnya memakai Kling, tetapi cara menyusun kalimatnya bisa dipakai di Wan.</p>
+
+<h2>Batasannya</h2>
+<ul>
+<li><strong>GPU gratis tidak dijamin.</strong> Menurut <a href="https://research.google.com/colaboratory/faq.html">halaman tanya jawab Colab</a>, sesi gratis paling lama 12 jam, bisa terputus kalau ditinggal diam, dan besar jatahnya tidak diumumkan. Biarkan tab-nya terbuka selama bekerja.</li>
+<li><strong>Jangan membuka ComfyUI lewat tautan web di Colab gratis.</strong> Google melarang akun tanpa saldo memakai Colab terutama lewat halaman web lain, dan sesinya bisa dihentikan. Karena itu notebook ini bekerja langsung lewat selnya.</li>
+<li><strong>Tidak ada suara,</strong> dan notebook ini membuat paling lama 5 detik per klip.</li>
+<li><strong>Jangan membuat deepfake.</strong> Itu dilarang di semua jenis akun Colab.</li>
+</ul>
+<p>Hasilnya tidak diberi tanda air. Lisensi <a href="https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B">Wan 2.2</a> adalah Apache 2.0.</p>
+
+<h2>Kalau muncul error</h2>
+<p><strong>Tidak ada GPU.</strong> Bagian 1 berhenti dengan pesan ini kalau jenis mesinnya belum T4. Ganti di <strong>Runtime → Change runtime type</strong>. Kalau Colab bilang GPU sedang tidak tersedia, coba lagi beberapa jam kemudian.</p>
+<p><strong>Error protobuf.</strong> Ini yang membuat tiga percobaan pertama kami gagal, dan bisa muncul juga di notebook ComfyUI lain:</p>
+<pre><code>gencode 7.36.1 runtime 6.33.6</code></pre>
+<p>Penyebabnya: paket <code>sentencepiece</code> meminta <code>protobuf</code> yang lebih baru daripada bawaan Colab. Obatnya satu baris, dijalankan sebelum ComfyUI menyala:</p>
+<pre><code>!pip install -q --no-deps protobuf==7.37.1</code></pre>
+<p>Di notebook kami baris itu sudah termasuk.</p>
+
+<h2>Isi mesinnya</h2>
+<p>Untuk yang ingin tahu atau menirunya di komputer sendiri:</p>
+<ul>
+<li>ComfyUI 0.7.0 dengan <a href="https://github.com/city96/ComfyUI-GGUF">ComfyUI-GGUF</a>.</li>
+<li>Video: Wan 2.2 I2V-A14B versi 4 langkah dari <a href="https://huggingface.co/lightx2v/Wan2.2-Distill-Models">LightX2V</a>, <a href="https://huggingface.co/jayn7/WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP-GGUF">GGUF Q4_K_M</a>. Dua langkah high noise, dua langkah low noise, cfg 1, shift 5, sampler euler, 16 gambar per detik.</li>
+<li>Gambar: Wan 2.2 T2V-A14B bagian low noise, <a href="https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF">GGUF Q4_K_M</a>, dengan LoRA LightX2V, satu frame, 4 langkah. Modelnya dibiarkan di memori GPU, dan itu yang memangkas waktu dari 3,5 menit menjadi 50 detik.</li>
+<li>Pembaca prompt: <a href="https://huggingface.co/city96/umt5-xxl-encoder-gguf">UMT5-XXL Q4_K_M</a>. Versi Q8 membuat RAM Colab gratis habis pada gambar kedua.</li>
+</ul>
+<p>Untuk video, memori GPU yang terpakai 11,6 GB, jadi kartu 12 GB kemungkinan pas-pasan. Itu belum kami uji.</p>
+
+<h2>Kapan sebaiknya bayar saja</h2>
+<p>Kalau kamu butuh banyak klip dalam sehari, 15 menit per klip akan terasa lama, dan layanan berbayar lebih masuk akal. Colab gratis cocok untuk belajar, mencoba ide, atau membuat satu dua klip.</p>
+<p>Kami membahas alat AI lain dengan bahasa yang mudah di kanal YouTube <a href="https://www.youtube.com/@AIUntukSemua">AI Untuk Semua</a>. Ada yang macet atau keliru di tulisan ini? Kabari <a href="mailto:support@neimasilk.app">support@neimasilk.app</a>.</p>
+<p class="muted">Ditulis dan diuji dengan bantuan AI (Claude). Angka, gambar, dan videonya berasal dari uji kami sendiri.</p>
+</article>
+</main>
+<footer><a href="mailto:support@neimasilk.app">support@neimasilk.app</a> · <a href="/privacy/">Privacy</a></footer>
+</body>
+</html>
